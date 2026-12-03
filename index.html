@@ -41,7 +41,7 @@ a{color:inherit}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:20;background:#000;padding:8px 12px}
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;isolation:isolate}
-.hero-media,.hero-media img,.hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;image-rendering:pixelated;z-index:-3}
+.hero-media,.hero-media img,.hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;image-rendering:pixelated;z-index:-3}
 .hero-media video{opacity:0;transition:opacity 1.6s var(--ease)}.hero-media video.on{opacity:1}
 .hero:before{content:'';position:absolute;inset:0;z-index:-2;background:
  linear-gradient(90deg,rgba(6,20,13,.92) 0%,rgba(6,20,13,.72) 34%,rgba(6,20,13,.18) 64%,rgba(6,20,13,0) 80%),
@@ -160,7 +160,6 @@ dialog.lb::backdrop{background:rgba(3,10,6,.7)}
 <header class="hero" id="top">
  <div class="hero-media">
   <picture><source media="(max-width:900px)" srcset="assets/hero-sm.webp" type="image/webp"><source srcset="assets/hero.webp" type="image/webp"><img src="assets/hero.jpg" alt="" fetchpriority="high"></picture>
-  <video id="heroVideo" muted loop playsinline preload="none" aria-hidden="true"></video>
  </div>
  <div class="hero-inner">
   <div class="col">
@@ -231,10 +230,6 @@ const S=C.social||{};
 if(S.x){const b=$('xBtn');b.href=S.x;b.hidden=false;b.title='Follow '+(S.xHandle||'on X')}
 if(S.discord){const b=$('discordBtn');b.href=S.discord;b.hidden=false}
 const so=$('socials');if(S.x)so.insertAdjacentHTML('beforeend',`<a href="${esc(S.x)}" target="_blank" rel="noopener" aria-label="RealmSide on X"><svg><use href="#i-x"/></svg></a>`);if(S.discord)so.insertAdjacentHTML('beforeend',`<a href="${esc(S.discord)}" target="_blank" rel="noopener" aria-label="RealmSide Discord"><svg><use href="#i-discord"/></svg></a>`);if(!so.children.length)so.hidden=true;
-
-// Hero video: only after the page has painted, never on data-saver connections or small screens.
-const v=$('heroVideo'),cn=navigator.connection,slow=cn&&(cn.saveData||/2g/.test(cn.effectiveType||'')),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-addEventListener('load',()=>{if(slow||still||innerWidth<720)return;setTimeout(()=>{v.src='assets/hero.mp4';v.addEventListener('canplay',()=>{v.play().then(()=>v.classList.add('on')).catch(()=>{})},{once:true});v.load()},400)});
 
 // Notify Me: shown only when the sign-up table actually exists, so a sign-up is never faked.
 const N=C.notify||{},api=N.url&&N.key&&N.table?`${N.url}/rest/v1/${N.table}`:null,H={apikey:N.key,Authorization:'Bearer '+N.key,'Content-Type':'application/json'};
