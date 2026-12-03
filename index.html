@@ -202,10 +202,9 @@ dialog.lb::backdrop{background:rgba(3,10,6,.7)}
   <div class="wrap">
    <p class="kicker reveal">What awaits</p>
    <h2 class="reveal">Your Story, Your Pace</h2>
-   <p class="lede reveal">RealmSide is growing in the open. Here is what you can already do in the preview, and where it is heading.</p>
+   <p class="lede reveal">RealmSide is growing in the open. Here is a taste of what awaits.</p>
    <div class="cards" id="cards"></div>
-   <p class="legend reveal">Status reflects the current development preview.</p>
-  </div>
+     </div>
  </section>
 </main>
 
@@ -266,7 +265,7 @@ addEventListener('keydown',e=>{if(!lb.open)return;if(e.key==='ArrowLeft')show(cu
 let tx=null;lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1));tx=null});
 
 // Features
-const cards=$('cards');(C.features||[]).forEach(f=>{cards.insertAdjacentHTML('beforeend',`<article class="card reveal"><svg aria-hidden="true"><use href="#${esc(f.icon)}"/></svg><h3>${esc(f.title)}</h3><p>${esc(f.text)}</p><span class="status ${esc(f.status)}">${esc(f.note)}</span></article>`)});
+const cards=$('cards');(C.features||[]).forEach(f=>{cards.insertAdjacentHTML('beforeend',`<article class="card reveal"><svg aria-hidden="true"><use href="#${esc(f.icon)}"/></svg><h3>${esc(f.title)}</h3><p>${esc(f.text)}</p></article>`)});
 
 // Reveal on scroll
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;
