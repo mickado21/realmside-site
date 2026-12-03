@@ -9,7 +9,7 @@ window.REALMSIDE_SITE = {
 
   announcement: {
     badge: 'Public alpha — coming soon',
-    line: 'Your adventure begins soon. Play directly in your browser.'
+    line: 'Your adventure begins soon.'
     // No dates or countdowns until the launch date is final.
   },
 
