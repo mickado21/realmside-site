@@ -30,13 +30,12 @@ window.REALMSIDE_SITE = {
 
   // Gameplay footage and screenshots, in order. Captured in-game.
   gallery: [
-    { type: 'video', src: 'assets/hero.mp4', poster: 'assets/hero-sm.webp', caption: 'Sunset over Briarwick and Dawnspire Castle — in-engine flythrough' },
-    { src: 'assets/gallery/portal.webp',  thumb: 'assets/gallery/portal-thumb.webp',  caption: 'The First Gate, an ancient portal on the valley hills' },
-    { src: 'assets/gallery/castle.webp',  thumb: 'assets/gallery/castle-thumb.webp',  caption: 'The approach to Dawnspire Castle at golden hour' },
-    { src: 'assets/gallery/ride.webp',    thumb: 'assets/gallery/ride-thumb.webp',    caption: 'Riding out from the training grounds' },
-    { src: 'assets/gallery/village.webp', thumb: 'assets/gallery/village-thumb.webp', caption: 'Briarwick market square' },
-    { src: 'assets/gallery/night.webp',   thumb: 'assets/gallery/night-thumb.webp',   caption: 'Lanterns and lit windows after dark' },
-    { src: 'assets/gallery/farm.webp',    thumb: 'assets/gallery/farm-thumb.webp',    caption: 'Briarwick Farms, beyond the valley' }
+    { src: 'assets/gallery/square.webp',     thumb: 'assets/gallery/square-thumb.webp',     caption: 'The fountain square in Briarwick' },
+    { src: 'assets/gallery/forest.webp',     thumb: 'assets/gallery/forest-thumb.webp',     caption: 'Deer and foxes in the pine woods' },
+    { src: 'assets/gallery/castlewall.webp', thumb: 'assets/gallery/castlewall-thumb.webp', caption: 'The river falls beneath the castle walls' },
+    { src: 'assets/gallery/mine.webp',       thumb: 'assets/gallery/mine-thumb.webp',       caption: 'Deep in the lantern-lit mine' },
+    { src: 'assets/gallery/portal.webp',     thumb: 'assets/gallery/portal-thumb.webp',     caption: 'The First Gate, an ancient portal on the valley hills' },
+    { src: 'assets/gallery/road.webp',       thumb: 'assets/gallery/road-thumb.webp',       caption: 'The road into Briarwick' }
   ],
 
   // status: 'available' (in the current preview), 'partial' or 'planned'
