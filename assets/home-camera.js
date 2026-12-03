@@ -18,7 +18,7 @@
   const world=step.value;
   const camera=new THREE.PerspectiveCamera(43,1,.5,2000);
   // Across Briarwick toward Dawnspire: actual game coordinates, not a recreation.
-  const target=new THREE.Vector3(137,21,-57),base=new THREE.Vector3(43,66,163);
+  const target=new THREE.Vector3(137,21,-57),base=new THREE.Vector3(43,36,163);
   world.sun.position.set(-90,150,50);world.sun.target.position.set(140,0,-70);
   world.sun.color.set('#ffe1a8');world.sun.intensity=1.12;
   world.hemi.color.set('#c4d9e8');world.hemi.groundColor.set('#788253');world.hemi.intensity=.85;
