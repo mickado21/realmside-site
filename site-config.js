@@ -41,13 +41,13 @@ window.REALMSIDE_SITE = {
 
   // status: 'available' (in the current preview), 'partial' or 'planned'
   features: [
-    { icon: 'compass', title: 'Explore a Living World', text: 'Discover settlements, forests, mountains and hidden locations.',
+    { icon: 'compass', title: 'A World to Discover', text: 'Explore a vast world filled with mystery and possibility.',
       status: 'available', note: 'In the current preview' },
-    { icon: 'portal', title: 'Beyond One Realm', text: 'Venture into extraordinary worlds beyond the familiar.',
+    { icon: 'portal', title: 'Beyond One Realm', text: 'Journey between realms, each with its own identity.',
       status: 'planned', note: 'Planned' },
-    { icon: 'tools', title: 'Your Own Adventure', text: 'Gather, craft, fish, ride horses and discover at your own pace.',
+    { icon: 'tools', title: 'Your Own Adventure', text: 'Experience adventure on your own terms.',
       status: 'partial', note: 'Gathering, crafting and riding in the preview · fishing planned' },
-    { icon: 'hearth', title: 'A Place to Call Home', text: 'Establish and shape a personal realm of your own.',
+    { icon: 'hearth', title: 'A Place to Call Home', text: 'Shape a realm that is uniquely yours.',
       status: 'planned', note: 'Planned' }
   ],
 
