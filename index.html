@@ -160,6 +160,7 @@ dialog.lb::backdrop{background:rgba(3,10,6,.7)}
 <header class="hero" id="top">
  <div class="hero-media">
   <picture><source media="(max-width:900px)" srcset="assets/hero-sm.webp" type="image/webp"><source srcset="assets/hero.webp" type="image/webp"><img src="assets/hero.jpg" alt="" fetchpriority="high"></picture>
+  <video id="heroVideo" muted loop playsinline preload="none" poster="assets/hero.webp" aria-hidden="true"></video>
  </div>
  <div class="hero-inner">
   <div class="col">
@@ -266,5 +267,11 @@ const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEac
 document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io?io.observe(el):el.classList.add('in')});
 })();
 </script>
+<script>(function(){var v=document.getElementById('heroVideo');if(!v)return;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var c=navigator.connection;if(c&&c.saveData)return;
+v.src=matchMedia('(max-width:900px)').matches?'assets/hero-loop-sm.mp4':'assets/hero-loop.mp4';
+v.addEventListener('playing',function(){v.classList.add('on')},{once:true});
+var p=v.play();if(p&&p.catch)p.catch(function(){});})();</script>
 </body>
 </html>
