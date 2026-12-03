@@ -17,7 +17,7 @@ window.REALMSIDE_SITE = {
   social: {
     x: 'https://x.com/MickadoOfficial',
     xHandle: '@MickadoOfficial',
-    discord: ''            // e.g. 'https://discord.gg/your-invite'
+    discord: 'https://discord.gg/AC3WwmFkKj'
   },
 
   // Launch-notification sign-ups go to the Supabase table created by dev/supabase_setup.sql.
