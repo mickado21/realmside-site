@@ -257,8 +257,8 @@ function show(i){window.RealmsideShowcaseVideo.stop();cur=(i+G.length)%G.length;
 function openLB(i){show(i);if(lb.showModal)lb.showModal();else lb.setAttribute('open','')}
 $('lbClose').onclick=()=>lb.close();$('lbPrev').onclick=()=>show(cur-1);$('lbNext').onclick=()=>show(cur+1);
 lb.addEventListener('close',()=>{window.RealmsideShowcaseVideo.stop();stage.innerHTML=''});lb.addEventListener('click',e=>{if(e.target===lb||e.target===stage)lb.close()});
-addEventListener('keydown',e=>{if(!lb.open)return;if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
-let tx=null;lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1));tx=null});
+addEventListener('keydown',e=>{if(!lb.open||e.target.closest('video,input,textarea,select'))return;if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+let tx=null;lb.addEventListener('touchstart',e=>{tx=e.target.closest('video')?null:e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1));tx=null});
 
 // Features
 const cards=$('cards');(C.features||[]).forEach(f=>{cards.insertAdjacentHTML('beforeend',`<article class="card reveal"><svg aria-hidden="true"><use href="#${esc(f.icon)}"/></svg><h3>${esc(f.title)}</h3><p>${esc(f.text)}</p></article>`)});
