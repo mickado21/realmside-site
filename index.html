@@ -21,7 +21,6 @@
 <meta name="twitter:title" content="RealmSide — Public alpha coming soon">
 <meta name="twitter:description" content="An open-world fantasy adventure you play in your browser. Explore, discover and make another world your own.">
 <meta name="twitter:image" content="https://realmside.online/assets/og.jpg">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" as="image" href="assets/logo-sm.webp">
@@ -51,7 +50,7 @@ a{color:inherit}
 .hero:after{content:'';position:absolute;inset:0;z-index:-1;box-shadow:inset 0 0 160px 40px rgba(3,10,6,.65);pointer-events:none}
 .hero-inner{width:min(1180px,100%);margin:0 auto;padding:110px 7vw 120px}
 .col{max-width:560px}
-.emblem{width:64px;height:64px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
+.emblem{width:auto;height:64px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
 .logo{margin:10px 0 10px -6px;line-height:0}.logo img{width:min(560px,86vw);height:auto;filter:drop-shadow(0 6px 14px rgba(0,0,0,.55)) drop-shadow(0 0 28px rgba(199,167,70,.18))}
 .tagline{margin:0 0 20px;font-size:clamp(22px,2.6vw,30px);font-weight:500;color:#f3e7c7;letter-spacing:.02em}
 .pitch{margin:0 0 30px;max-width:470px;font-size:clamp(16px,1.35vw,18px);color:#dcd8c7}
@@ -135,7 +134,7 @@ dialog.lb::backdrop{background:rgba(3,10,6,.7)}
  .hero{align-items:flex-end}.hero-inner{padding:90px 22px 86px}
  .hero:before{background:linear-gradient(0deg,rgba(6,20,13,.97) 0%,rgba(6,20,13,.82) 45%,rgba(6,20,13,.25) 75%,rgba(6,20,13,.35) 100%)}
  .badge{letter-spacing:.2em;font-size:12px;gap:10px}.badge:before,.badge:after{width:20px}
- .emblem{width:52px;height:52px}.actions .btn{flex:1 1 auto;justify-content:center}
+ .emblem{width:auto;height:52px}.actions .btn{flex:1 1 auto;justify-content:center}
  section{padding:80px 20px}.cards{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr;gap:8px}.tile.big{grid-column:span 2;grid-row:span 1}
  .lb-stage{inset:60px 8px 90px}.lb .prev,.lb .next{top:auto;bottom:18px;transform:none}.lb-cap{bottom:76px;padding:0 16px}
  .scroll{display:none}}
@@ -165,7 +164,7 @@ dialog.lb::backdrop{background:rgba(3,10,6,.7)}
  </div>
  <div class="hero-inner">
   <div class="col">
-   <svg class="emblem rise" aria-hidden="true"><use href="#emblem"/></svg>
+   <img class="emblem rise" src="assets/emblem-r.webp" width="256" height="227" alt="">
    <h1 class="logo rise d1"><img src="assets/logo.webp" srcset="assets/logo-sm.webp 600w, assets/logo.webp 1200w" sizes="(max-width:640px) 86vw, 560px" width="1200" height="397" alt="RealmSide"></h1>
    <p class="tagline serif rise d2">A world beyond your own.</p>
    <p class="pitch rise d3">An open-world fantasy adventure where you can explore, discover and make another world your own.</p>
