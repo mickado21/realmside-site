@@ -1377,5 +1377,43 @@ const sky=new THREE.Mesh(new THREE.SphereGeometry(1000,32,16),new THREE.ShaderMa
   col=mix(col,uHor*.95,step(d.y,.03));gl_FragColor=vec4(col,1.);}`}));
 sky.renderOrder=-1;sky.frustumCulled=false;scene.add(sky);
 
-return {scene,U,skyU,sun,hemi,heightAt};
+return {scene,U,skyU,sun,hemi,heightAt,palette:PAL,environment:ENV,backdrop:SHARED.backdrop,castleLook:CASTLE_LOOK};
+}
+
+function buildRealmsideMenuPipeline(THREE,renderer,scene,camera,world){
+const PAL=world.palette,C=h=>new THREE.Color(h);
+const rtScene=new THREE.WebGLRenderTarget(4,4,{minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter});
+rtScene.depthTexture=new THREE.DepthTexture(4,4);rtScene.depthTexture.type=THREE.UnsignedIntType;
+const rtPal=new THREE.WebGLRenderTarget(4,4,{minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter});
+const quad=g=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(2,2),g);m.frustumCulled=false;const s=new THREE.Scene();s.add(m);return s};
+const palU={tC:{value:rtScene.texture},tZ:{value:rtScene.depthTexture},res:{value:new THREE.Vector2()},near:{value:.1},far:{value:1600},outl:{value:1},pal:{value:PAL.map(h=>{const c=C(h);return new THREE.Vector3(c.r,c.g,c.b)})}};
+const palScene=quad(new THREE.ShaderMaterial({uniforms:palU,depthTest:false,depthWrite:false,
+ vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}`,
+ fragmentShader:`uniform sampler2D tC,tZ;uniform vec2 res;uniform float near,far,outl;uniform vec3 pal[${PAL.length}];varying vec2 vUv;
+ float lz(vec2 uv){float d=texture2D(tZ,uv).x;return near*far/(far-d*(far-near));}
+ void main(){vec3 c=texture2D(tC,vUv).rgb;float z=lz(vUv);vec2 px=1./res;
+  float e=max(max(lz(vUv+vec2(px.x,0.)),lz(vUv-vec2(px.x,0.))),max(lz(vUv+vec2(0.,px.y)),lz(vUv-vec2(0.,px.y))))-z;
+  if(outl>.5&&z<70.&&e>max(.35,z*.09))c=c*vec3(.42,.5,.55);
+  vec3 best=pal[0];float bd=1e9;
+  for(int i=0;i<${PAL.length};i++){vec3 d=c-pal[i];float rm=(c.r+pal[i].r)*.5;float q=(2.+rm)*d.r*d.r+4.*d.g*d.g+(3.-rm)*d.b*d.b;if(q<bd){bd=q;best=pal[i];}}
+  gl_FragColor=vec4(best,1.);}`}));
+const upU={tP:{value:rtPal.texture},res:{value:new THREE.Vector2()},scale:{value:1},off:{value:new THREE.Vector2()}};
+const upScene=quad(new THREE.ShaderMaterial({uniforms:upU,depthTest:false,depthWrite:false,
+ vertexShader:`void main(){gl_Position=vec4(position.xy,0.,1.);}`,
+ fragmentShader:`uniform sampler2D tP;uniform vec2 res,off;uniform float scale;
+ void main(){vec2 p=floor(gl_FragCoord.xy/scale+off+1.);gl_FragColor=texture2D(tP,(p+.5)/res);}`}));
+const qcam=new THREE.Camera();
+
+palU.near.value=camera.near;palU.far.value=camera.far;
+return {
+ resize(width,height){
+  renderer.setSize(width,height,false);
+  const scale=Math.max(1,Math.round(height/360));
+  const w=Math.ceil(width/scale),h=Math.ceil(height/scale);
+  rtScene.setSize(w+2,h+2);rtPal.setSize(w+2,h+2);
+  palU.res.value.set(w+2,h+2);upU.res.value.set(w+2,h+2);upU.scale.value=scale;
+  camera.aspect=(w+2)/(h+2);camera.updateProjectionMatrix();
+ },
+ render(){renderer.setRenderTarget(rtScene);renderer.render(scene,camera);renderer.setRenderTarget(rtPal);renderer.render(palScene,qcam);renderer.setRenderTarget(null);renderer.render(upScene,qcam)}
+};
 }

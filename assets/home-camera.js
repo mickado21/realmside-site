@@ -9,25 +9,32 @@
   // Let the page content paint before building the valley.
   await new Promise(resolve=>setTimeout(resolve,250));
   await load('assets/three.min.js');
-  renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'low-power'});
-  renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
-  renderer.outputEncoding=THREE.sRGBEncoding;
-  await load('assets/world-scenery.js');
+  renderer=new THREE.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:'low-power'});
+  renderer.setPixelRatio(1);
+  await load('assets/world-scenery.js?v=sunset-menu-1');
   const scene=new THREE.Scene(),builder=buildRealmsideScenery(THREE,scene);
   let step=builder.next();while(!step.done){await new Promise(resolve=>setTimeout(resolve,0));step=builder.next()}
   const world=step.value;
-  const camera=new THREE.PerspectiveCamera(43,1,.5,2000);
-  // Across Briarwick toward Dawnspire: actual game coordinates, not a recreation.
-  const target=new THREE.Vector3(137,21,-57),base=new THREE.Vector3(43,36,163);
-  world.sun.position.set(-90,150,50);world.sun.target.position.set(140,0,-70);
-  world.sun.color.set('#ffe1a8');world.sun.intensity=1.12;
-  world.hemi.color.set('#c4d9e8');world.hemi.groundColor.set('#788253');world.hemi.intensity=.85;
-  world.skyU.uTop.value.set('#657b9e');world.skyU.uHor.value.set('#f6cd96');
-  world.skyU.uCL.value.set('#fff0ce');world.skyU.uCD.value.set('#9a9a9d');
-  world.skyU.uSun.value.set(-.5,.4,-.6).normalize();world.skyU.uCover.value=.25;
-  scene.fog.color.set('#c9c6b4');scene.fog.near=230;scene.fog.far=1100;
+  const camera=new THREE.PerspectiveCamera(48,1,.1,1600);
+  // Original in-game menu viewpoint: village in front, castle against the sunset.
+  const target=new THREE.Vector3(106,14,-55),base=new THREE.Vector3(90,15,105);
+  // Scenery presentation only: rolling distant hills, without moving playable buildings.
+  for(const mesh of world.backdrop)mesh.scale.y*=.2;
+  const sunDirection=new THREE.Vector3(-.9,.06,.38).normalize();
+  world.sun.target.position.set(136,12,-60);world.sun.position.copy(world.sun.target.position).addScaledVector(sunDirection,80);
+  world.sun.color.set('#ffb46a');world.sun.intensity=.81;
+  world.hemi.color.set('#dec69e');world.hemi.groundColor.set('#5d5d37');world.hemi.intensity=.63;
+  world.skyU.uTop.value.set('#395eaa');world.skyU.uHor.value.set('#f8b474');
+  world.skyU.uCL.value.set('#ffe0a0');world.skyU.uCD.value.set('#a06a70');
+  world.skyU.uSun.value.copy(sunDirection);world.skyU.uCover.value=.18;
+  scene.fog.color.set('#efba90');scene.fog.near=120;scene.fog.far=980;
+  world.environment.haze.value.copy(scene.fog.color).lerp(new THREE.Color('#86b4dc'),.45);
+  world.environment.hazeFol.value.copy(world.environment.haze.value).lerp(new THREE.Color('#2f5a46'),.62);
+  if(world.castleLook)for(const [material] of world.castleLook)material.color.set('#ab7e5d');
+  world.skyU.uDrift.value=1.4;
   world.U.fps.value=30;
-  const resize=()=>{const r=hero.getBoundingClientRect();renderer.setSize(Math.ceil(r.width),Math.ceil(r.height),false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix()};
+  const pipeline=buildRealmsideMenuPipeline(THREE,renderer,scene,camera,world);
+  const resize=()=>{const r=hero.getBoundingClientRect();pipeline.resize(Math.ceil(r.width),Math.ceil(r.height))};
   resize();const ro=new ResizeObserver(resize);ro.observe(hero);
   let elapsed=0,last=0,lastDraw=0,drawn=false;
   function draw(t){
@@ -35,9 +42,9 @@
    if(!motion.matches&&t-lastDraw<1000/30){frame=requestAnimationFrame(draw);return}
    lastDraw=t;const dt=Math.min((t-last)/1000,.1);last=t;
    if(!motion.matches)elapsed+=dt;
-   camera.position.copy(base);camera.position.x+=motion.matches?0:Math.sin(elapsed*.035)*3;
-   camera.lookAt(target);world.U.time.value=elapsed;world.skyU.uDrift.value=elapsed*.001;
-   renderer.render(scene,camera);
+   camera.position.copy(base);camera.position.x+=motion.matches?0:Math.sin(elapsed*.025)*.6;
+   camera.lookAt(target);world.U.time.value=elapsed;world.skyU.uDrift.value=1.4+elapsed*.001;
+   pipeline.render();
    if(!drawn){drawn=true;canvas.classList.add('on')}
    if(!motion.matches)frame=requestAnimationFrame(draw);
   }
