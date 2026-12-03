@@ -11,13 +11,13 @@
   await load('assets/three.min.js');
   renderer=new THREE.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:'low-power'});
   renderer.setPixelRatio(1);
-  await load('assets/world-scenery.js?v=sunset-menu-1');
+  await load('assets/world-scenery.js?v=sunset-menu-2');
   const scene=new THREE.Scene(),builder=buildRealmsideScenery(THREE,scene);
   let step=builder.next();while(!step.done){await new Promise(resolve=>setTimeout(resolve,0));step=builder.next()}
   const world=step.value;
-  const camera=new THREE.PerspectiveCamera(48,1,.1,1600);
+  const camera=new THREE.PerspectiveCamera(43,1,.1,1600);
   // Original in-game menu viewpoint: village in front, castle against the sunset.
-  const target=new THREE.Vector3(106,14,-55),base=new THREE.Vector3(90,15,105);
+  const target=new THREE.Vector3(119,14,-55),base=new THREE.Vector3(90,15,105);
   // Scenery presentation only: rolling distant hills, without moving playable buildings.
   for(const mesh of world.backdrop)mesh.scale.y*=.2;
   const sunDirection=new THREE.Vector3(-.9,.06,.38).normalize();
@@ -26,12 +26,12 @@
   world.hemi.color.set('#dec69e');world.hemi.groundColor.set('#5d5d37');world.hemi.intensity=.63;
   world.skyU.uTop.value.set('#395eaa');world.skyU.uHor.value.set('#f8b474');
   world.skyU.uCL.value.set('#ffe0a0');world.skyU.uCD.value.set('#a06a70');
-  world.skyU.uSun.value.copy(sunDirection);world.skyU.uCover.value=.18;
+  world.skyU.uSun.value.copy(sunDirection);world.skyU.uCover.value=0;
   scene.fog.color.set('#efba90');scene.fog.near=120;scene.fog.far=980;
   world.environment.haze.value.copy(scene.fog.color).lerp(new THREE.Color('#86b4dc'),.45);
   world.environment.hazeFol.value.copy(world.environment.haze.value).lerp(new THREE.Color('#2f5a46'),.62);
   if(world.castleLook)for(const [material] of world.castleLook)material.color.set('#ab7e5d');
-  world.skyU.uDrift.value=1.4;
+  world.skyU.uDrift.value=0;
   world.U.fps.value=30;
   const pipeline=buildRealmsideMenuPipeline(THREE,renderer,scene,camera,world);
   const resize=()=>{const r=hero.getBoundingClientRect();pipeline.resize(Math.ceil(r.width),Math.ceil(r.height))};
