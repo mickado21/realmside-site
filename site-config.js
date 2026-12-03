@@ -1,4 +1,4 @@
-/* RealmSide.online — public landing page settings.
+/* Realmside.online — public landing page settings.
    Edit this file to change what visitors see; no other file needs touching.
 
    mode: 'coming-soon'  the reveal page is shown at realmside.online (the game stays behind /play/ with the password)
@@ -30,7 +30,7 @@ window.REALMSIDE_SITE = {
 
   // Gameplay footage and screenshots, in order. Captured in-game.
   gallery: [
-    { type: 'video', src: 'assets/gallery/realmside-gameplay.mp4', poster: 'assets/gallery/realmside-gameplay-poster.jpg', caption: 'Explore RealmSide — in-game footage' },
+    { type: 'video', src: 'assets/gallery/realmside-gameplay.mp4', poster: 'assets/gallery/realmside-gameplay-poster.jpg', caption: 'Explore Realmside — in-game footage' },
     { src: 'assets/gallery/square.webp',     thumb: 'assets/gallery/square-thumb.webp',     caption: 'The fountain square in Briarwick' },
     { src: 'assets/gallery/forest.webp',     thumb: 'assets/gallery/forest-thumb.webp',     caption: 'Deer and foxes in the pine woods' },
     { src: 'assets/gallery/castlewall.webp', thumb: 'assets/gallery/castlewall-thumb.webp', caption: 'The river falls beneath the castle walls' },
@@ -51,5 +51,5 @@ window.REALMSIDE_SITE = {
       status: 'planned', note: 'Planned' }
   ],
 
-  disclaimer: 'RealmSide is currently in early development. Features, visuals and gameplay are subject to change.'
+  disclaimer: 'Realmside is currently in early development. Features, visuals and gameplay are subject to change.'
 };

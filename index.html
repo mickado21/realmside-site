@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>RealmSide — A world beyond your own · Public alpha coming soon</title>
-<meta name="description" content="RealmSide is an open-world fantasy adventure you play in your browser. Explore, discover and make another world your own. Public alpha coming soon.">
+<title>Realmside — A world beyond your own · Public alpha coming soon</title>
+<meta name="description" content="Realmside is an open-world fantasy adventure you play in your browser. Explore, discover and make another world your own. Public alpha coming soon.">
 <link rel="canonical" href="https://realmside.online/">
 <meta name="theme-color" content="#081b12">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="RealmSide">
+<meta property="og:site_name" content="Realmside">
 <meta property="og:url" content="https://realmside.online/">
-<meta property="og:title" content="RealmSide — Public alpha coming soon">
+<meta property="og:title" content="Realmside — Public alpha coming soon">
 <meta property="og:description" content="An open-world fantasy adventure where you can explore, discover and make another world your own. Play directly in your browser.">
 <meta property="og:image" content="https://realmside.online/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="RealmSide: a pixel-art village and castle at sunset">
+<meta property="og:image:alt" content="Realmside: a pixel-art village and castle at sunset">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@MickadoOfficial">
-<meta name="twitter:title" content="RealmSide — Public alpha coming soon">
+<meta name="twitter:title" content="Realmside — Public alpha coming soon">
 <meta name="twitter:description" content="An open-world fantasy adventure you play in your browser. Explore, discover and make another world your own.">
 <meta name="twitter:image" content="https://realmside.online/assets/og.jpg">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
 <script src="site-config.js"></script>
 <script>if(window.REALMSIDE_SITE&&REALMSIDE_SITE.mode==='live')location.replace('play/');</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"RealmSide","url":"https://realmside.online/","description":"An open-world fantasy adventure where you can explore, discover and make another world your own.","genre":["Adventure","Fantasy","Open world"],"gamePlatform":"Web browser","image":"https://realmside.online/assets/og.jpg","author":{"@type":"Person","name":"Mickado","sameAs":"https://x.com/MickadoOfficial"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Realmside","url":"https://realmside.online/","description":"An open-world fantasy adventure where you can explore, discover and make another world your own.","genre":["Adventure","Fantasy","Open world"],"gamePlatform":"Web browser","image":"https://realmside.online/assets/og.jpg","author":{"@type":"Person","name":"Mickado","sameAs":"https://x.com/MickadoOfficial"}}</script>
 <style>
 :root{--gold:#ebc76d;--gold2:#d9b461;--gold-deep:#b78b3c;--ink:#f1e6cc;--mute:#bcc4b0;--forest:#081b12;--forest2:#0d2418;--line:rgba(217,180,97,.35);--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--forest)}
@@ -42,7 +42,7 @@ a{color:inherit}
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;isolation:isolate}
 .hero-media,.hero-media img,.hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;image-rendering:pixelated;z-index:-3}
-.hero-media video{opacity:0;transition:opacity 1.6s var(--ease)}.hero-media video.on{opacity:1}
+.hero-media canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-3;opacity:0;transition:opacity 1s var(--ease)}.hero-media canvas.on{opacity:1}
 .hero:before{content:'';position:absolute;inset:0;z-index:-2;background:
  linear-gradient(90deg,rgba(6,20,13,.92) 0%,rgba(6,20,13,.72) 34%,rgba(6,20,13,.18) 64%,rgba(6,20,13,0) 80%),
  linear-gradient(0deg,rgba(6,20,13,.95) 0%,rgba(6,20,13,.25) 30%,rgba(6,20,13,0) 55%),
@@ -160,11 +160,11 @@ dialog.lb::backdrop{background:rgba(3,10,6,.7)}
 <header class="hero" id="top">
  <div class="hero-media">
   <picture><source media="(max-width:900px)" srcset="assets/hero-sm.webp" type="image/webp"><source srcset="assets/hero.webp" type="image/webp"><img src="assets/hero.jpg" alt="" fetchpriority="high"></picture>
-  <video id="heroVideo" muted loop playsinline preload="none" poster="assets/hero.webp" aria-hidden="true"></video>
+  <canvas id="heroCamera" aria-hidden="true"></canvas>
  </div>
  <div class="hero-inner">
   <div class="col">
-   <h1 class="logo rise d1"><img src="assets/logo.webp" srcset="assets/logo-sm.webp 600w, assets/logo.webp 1200w" sizes="(max-width:640px) 86vw, 560px" width="1200" height="397" alt="RealmSide"></h1>
+   <h1 class="logo rise d1"><img src="assets/logo.webp" srcset="assets/logo-sm.webp 600w, assets/logo.webp 1200w" sizes="(max-width:640px) 86vw, 560px" width="1200" height="397" alt="Realmside"></h1>
    <p class="tagline serif rise d2">A world beyond your own.</p>
    <p class="pitch rise d3">An open-world fantasy adventure where you can explore, discover and make another world your own.</p>
    <p class="badge rise d4" id="badge">Public alpha — coming soon</p>
@@ -191,7 +191,7 @@ dialog.lb::backdrop{background:rgba(3,10,6,.7)}
  <section class="glimpse" id="glimpse">
   <div class="wrap">
    <p class="kicker reveal">In-game</p>
-   <h2 class="reveal">A Glimpse Into RealmSide</h2>
+   <h2 class="reveal">A Glimpse Into Realmside</h2>
    <p class="lede reveal">Every image here comes straight from the game: hand-built villages, a castle on the hill, an ancient gate that hums when no one listens.</p>
    <div class="grid" id="gallery"></div>
   </div>
@@ -201,17 +201,17 @@ dialog.lb::backdrop{background:rgba(3,10,6,.7)}
   <div class="wrap">
    <p class="kicker reveal">What awaits</p>
    <h2 class="reveal">Your Story, Your Pace</h2>
-   <p class="lede reveal">RealmSide is growing in the open. Here is a taste of what awaits.</p>
+   <p class="lede reveal">Realmside is growing in the open. Here is a taste of what awaits.</p>
    <div class="cards" id="cards"></div>
      </div>
  </section>
 </main>
 
 <footer>
- <div class="brand"><img src="assets/logo-sm.webp" width="240" height="80" alt="RealmSide" loading="lazy"></div>
+ <div class="brand"><img src="assets/logo-sm.webp" width="240" height="80" alt="Realmside" loading="lazy"></div>
  <div class="socials" id="socials"></div>
- <p class="disclaimer" id="disclaimer">RealmSide is currently in early development. Features, visuals and gameplay are subject to change.</p>
- <p class="copy">© <span id="year"></span> RealmSide</p>
+ <p class="disclaimer" id="disclaimer">Realmside is currently in early development. Features, visuals and gameplay are subject to change.</p>
+ <p class="copy">© <span id="year"></span> Realmside</p>
 </footer>
 
 <dialog class="lb" id="lb" aria-label="Screenshot viewer">
@@ -230,7 +230,7 @@ if(C.disclaimer)$('disclaimer').textContent=C.disclaimer;
 const S=C.social||{};
 if(S.x){const b=$('xBtn');b.href=S.x;b.hidden=false;b.title='Follow '+(S.xHandle||'on X')}
 if(S.discord){const b=$('discordBtn');b.href=S.discord;b.hidden=false}
-const so=$('socials');if(S.x)so.insertAdjacentHTML('beforeend',`<a href="${esc(S.x)}" target="_blank" rel="noopener" aria-label="RealmSide on X"><svg><use href="#i-x"/></svg></a>`);if(S.discord)so.insertAdjacentHTML('beforeend',`<a href="${esc(S.discord)}" target="_blank" rel="noopener" aria-label="RealmSide Discord"><svg><use href="#i-discord"/></svg></a>`);if(!so.children.length)so.hidden=true;
+const so=$('socials');if(S.x)so.insertAdjacentHTML('beforeend',`<a href="${esc(S.x)}" target="_blank" rel="noopener" aria-label="Realmside on X"><svg><use href="#i-x"/></svg></a>`);if(S.discord)so.insertAdjacentHTML('beforeend',`<a href="${esc(S.discord)}" target="_blank" rel="noopener" aria-label="Realmside Discord"><svg><use href="#i-discord"/></svg></a>`);if(!so.children.length)so.hidden=true;
 
 // Notify Me: shown only when the sign-up table actually exists, so a sign-up is never faked.
 const N=C.notify||{},api=N.url&&N.key&&N.table?`${N.url}/rest/v1/${N.table}`:null,H={apikey:N.key,Authorization:'Bearer '+N.key,'Content-Type':'application/json'};
@@ -268,11 +268,6 @@ const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEac
 document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io?io.observe(el):el.classList.add('in')});
 })();
 </script>
-<script>(function(){var v=document.getElementById('heroVideo');if(!v)return;
-if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-var c=navigator.connection;if(c&&c.saveData)return;
-v.src=matchMedia('(max-width:900px)').matches?'assets/hero-loop-sm.mp4':'assets/hero-loop.mp4';
-v.addEventListener('playing',function(){v.classList.add('on')},{once:true});
-var p=v.play();if(p&&p.catch)p.catch(function(){});})();</script>
+<script src="assets/home-camera.js" defer></script>
 </body>
 </html>
