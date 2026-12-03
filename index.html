@@ -248,8 +248,9 @@ let busy=false;$('notifyForm').onsubmit=async e=>{e.preventDefault();if(busy)ret
 // Gallery
 const G=C.gallery||[],grid=$('gallery');
  // first item is large (2x2); widen the tiles of an incomplete last row so the four-column grid never leaves gaps
- const rest=Math.max(0,G.length-5),k=rest%4,wideFrom=k?G.length-k:G.length;
- G.forEach((g,i)=>{const big=i===0,wide=i>=wideFrom&&(k===2||(k===3&&i===wideFrom)),full=k===1&&i===wideFrom;const el=document.createElement('button');el.type='button';el.className='tile reveal'+(big?' big':'')+(wide?' wide':'')+(full?' full':'');el.setAttribute('aria-label','Open: '+g.caption);
+ let rest=Math.max(0,G.length-5),k=rest%4;const twoBig=k===1&&G.length>5;if(twoBig)k=0; /* a lone leftover tile becomes a second 2x2 feature instead of a stretched strip */
+ const wideFrom=k?G.length-k:G.length;
+ G.forEach((g,i)=>{const big=i===0||(twoBig&&i===1),wide=i>=wideFrom&&(k===2||(k===3&&i===wideFrom)),full=k===1&&i===wideFrom;const el=document.createElement('button');el.type='button';el.className='tile reveal'+(big?' big':'')+(wide?' wide':'')+(full?' full':'');el.setAttribute('aria-label','Open: '+g.caption);
  el.innerHTML=(g.type==='video'?`<img src="${esc(g.poster)}" alt="" loading="lazy" decoding="async"><span class="play">▶ Footage</span>`:`<img src="${esc(g.thumb||g.src)}" alt="${esc(g.caption)}" loading="lazy" decoding="async">`)+`<figcaption>${esc(g.caption)}</figcaption>`;el.onclick=()=>openLB(i);grid.append(el)});
 const lb=$('lb'),stage=$('lbStage');let cur=0;
 function show(i){cur=(i+G.length)%G.length;const g=G[cur];stage.innerHTML=g.type==='video'?`<video src="${esc(g.src)}" poster="${esc(g.poster)}" autoplay muted loop playsinline controls></video>`:`<img src="${esc(g.src)}" alt="${esc(g.caption)}">`;$('lbCap').textContent=g.caption}
