@@ -49,14 +49,14 @@ a{color:inherit}
  linear-gradient(180deg,rgba(6,20,13,.55) 0%,rgba(6,20,13,0) 18%)}
 .hero:after{content:'';position:absolute;inset:0;z-index:-1;box-shadow:inset 0 0 160px 40px rgba(3,10,6,.65);pointer-events:none}
 .hero-inner{width:min(1180px,100%);margin:0 auto;padding:110px 7vw 120px}
-.col{max-width:560px}
+.col{max-width:540px;padding-top:2vh}
 .emblem{width:auto;height:64px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
-.logo{margin:10px 0 10px -6px;line-height:0}.logo img{width:min(560px,86vw);height:auto;filter:drop-shadow(0 6px 14px rgba(0,0,0,.55)) drop-shadow(0 0 28px rgba(199,167,70,.18))}
-.tagline{margin:0 0 20px;font-size:clamp(22px,2.6vw,30px);font-weight:500;color:#f3e7c7;letter-spacing:.02em}
-.pitch{margin:0 0 30px;max-width:470px;font-size:clamp(16px,1.35vw,18px);color:#dcd8c7}
-.badge{display:inline-flex;align-items:center;gap:14px;margin:0 0 10px;font:600 13px/1 Cinzel,Georgia,serif;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+.logo{margin:0 0 22px -10px;line-height:0}.logo img{width:min(520px,84vw);height:auto;filter:drop-shadow(0 6px 14px rgba(0,0,0,.55)) drop-shadow(0 0 28px rgba(199,167,70,.18))}
+.tagline{margin:0 0 14px;font-size:clamp(22px,2.6vw,30px);font-weight:500;color:#f3e7c7;letter-spacing:.02em}
+.pitch{margin:0 0 34px;max-width:470px;font-size:clamp(16px,1.35vw,18px);color:#dcd8c7}
+.badge{display:flex;align-items:center;gap:14px;margin:0 0 10px;font:600 13px/1 Cinzel,Georgia,serif;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
 .badge:before,.badge:after{content:'';width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold-deep))}.badge:after{transform:scaleX(-1)}
-.subline{margin:0 0 28px;color:var(--mute);font-size:15px}
+.subline{margin:0 0 26px;color:var(--mute);font-size:15px}
 .actions{display:flex;flex-wrap:wrap;gap:12px}
 .btn{--b:var(--gold-deep);display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border:1px solid var(--b);border-radius:2px;background:rgba(8,27,18,.55);color:var(--ink);font:600 14px/1 Inter,system-ui,sans-serif;letter-spacing:.04em;text-decoration:none;cursor:pointer;backdrop-filter:blur(3px);transition:transform .25s var(--ease),background .25s,border-color .25s,box-shadow .25s,color .25s}
 .btn svg{width:18px;height:18px;flex:none}
@@ -164,7 +164,6 @@ dialog.lb::backdrop{background:rgba(3,10,6,.7)}
  </div>
  <div class="hero-inner">
   <div class="col">
-   <img class="emblem rise" src="assets/emblem-r.webp" width="256" height="227" alt="">
    <h1 class="logo rise d1"><img src="assets/logo.webp" srcset="assets/logo-sm.webp 600w, assets/logo.webp 1200w" sizes="(max-width:640px) 86vw, 560px" width="1200" height="397" alt="RealmSide"></h1>
    <p class="tagline serif rise d2">A world beyond your own.</p>
    <p class="pitch rise d3">An open-world fantasy adventure where you can explore, discover and make another world your own.</p>
