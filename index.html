@@ -1,17 +1,277 @@
-<!doctype html>
-<!-- REALMSIDE_PRIVATE_PREVIEW -->
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>RealmSide — Private Preview</title><style>html{color-scheme:dark}*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 25%,#323b2b,#121813 75%);color:#e9dec6;font:16px Georgia,serif;padding:20px}main{width:min(100%,420px);text-align:center;border:1px solid #766344;background:#1b211c;padding:36px 28px;box-shadow:0 14px 60px #0005}h1{letter-spacing:.13em;font-size:30px;margin:0 0 12px}p{color:#bcb5a1;line-height:1.5}label{display:block;text-align:left;font-size:13px;margin-bottom:8px}input,button{width:100%;padding:12px;border:1px solid #88734e;border-radius:3px;font:16px Georgia,serif}input{background:#111711;color:#eee}button{margin-top:12px;background:#806b46;color:#fff4db;cursor:pointer}button:disabled{opacity:.6}#status{min-height:24px;font-size:13px}</style></head><body><main><h1>REALMSIDE</h1><p>Private development preview</p><form id="gate"><label for="password">Access password</label><input id="password" type="password" required autocomplete="off" autofocus><button id="unlock" type="submit">Enter RealmSide</button><p id="status" role="status" aria-live="polite"></p></form></main><script>
-const fromHex=s=>Uint8Array.from(s.match(/../g),x=>parseInt(x,16));
-const form=document.getElementById('gate'),password=document.getElementById('password'),status=document.getElementById('status'),button=document.getElementById('unlock');
-form.addEventListener('submit',async e=>{e.preventDefault();if(button.disabled)return;button.disabled=true;status.textContent='Unlocking…';try{
-if(!crypto.subtle)throw new Error('HTTPS required');
-const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(password.value),'PBKDF2',false,['deriveKey']);
-password.value='';
-const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:fromHex('efd4cc7f674102668f72831ba4ef91b5'),iterations:310000},material,{name:'AES-GCM',length:256},false,['decrypt']);
-const chunks=await Promise.all(["preview-travel-0d230bce60-0.dat","preview-travel-0d230bce60-1.dat","preview-travel-0d230bce60-2.dat","preview-travel-0d230bce60-3.dat"].map(async p=>{const res=await fetch(p,{cache:'no-store'});if(!res.ok)throw new Error('Preview files unavailable');return (await res.text()).trim()}));
-const raw=atob(chunks.join('')),data=Uint8Array.from(raw,c=>c.charCodeAt(0));
-const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:fromHex('a9dba65efd92ca535d951e2f')},key,data);
-const html=new TextDecoder('utf-8',{fatal:true}).decode(plain);
-document.open();document.write(html);document.close();
-}catch(err){status.textContent=err.name==='OperationError'?'Incorrect password.':'Preview unavailable. Try refreshing.';button.disabled=false;password.focus()}});
-</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RealmSide — A world beyond your own · Public alpha coming soon</title>
+<meta name="description" content="RealmSide is an open-world fantasy adventure you play in your browser. Explore, discover and make another world your own. Public alpha coming soon.">
+<link rel="canonical" href="https://realmside.online/">
+<meta name="theme-color" content="#081b12">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RealmSide">
+<meta property="og:url" content="https://realmside.online/">
+<meta property="og:title" content="RealmSide — Public alpha coming soon">
+<meta property="og:description" content="An open-world fantasy adventure where you can explore, discover and make another world your own. Play directly in your browser.">
+<meta property="og:image" content="https://realmside.online/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RealmSide: a pixel-art village and castle at sunset">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@MickadoOfficial">
+<meta name="twitter:title" content="RealmSide — Public alpha coming soon">
+<meta name="twitter:description" content="An open-world fantasy adventure you play in your browser. Explore, discover and make another world your own.">
+<meta name="twitter:image" content="https://realmside.online/assets/og.jpg">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" as="image" href="assets/hero-sm.webp" media="(max-width: 900px)">
+<link rel="preload" as="image" href="assets/hero.webp" media="(min-width: 901px)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<script src="site-config.js"></script>
+<script>if(window.REALMSIDE_SITE&&REALMSIDE_SITE.mode==='live')location.replace('play/');</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"RealmSide","url":"https://realmside.online/","description":"An open-world fantasy adventure where you can explore, discover and make another world your own.","genre":["Adventure","Fantasy","Open world"],"gamePlatform":"Web browser","image":"https://realmside.online/assets/og.jpg","author":{"@type":"Person","name":"Mickado","sameAs":"https://x.com/MickadoOfficial"}}</script>
+<style>
+:root{--gold:#ebc76d;--gold2:#d9b461;--gold-deep:#b78b3c;--ink:#f1e6cc;--mute:#bcc4b0;--forest:#081b12;--forest2:#0d2418;--line:rgba(217,180,97,.35);--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--forest)}
+body{margin:0;color:var(--ink);font:400 16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--forest);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.serif{font-family:Cinzel,Georgia,"Gelasio",serif}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:20;background:#000;padding:8px 12px}
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;isolation:isolate}
+.hero-media,.hero-media img,.hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;image-rendering:pixelated;z-index:-3}
+.hero-media video{opacity:0;transition:opacity 1.6s var(--ease)}.hero-media video.on{opacity:1}
+.hero:before{content:'';position:absolute;inset:0;z-index:-2;background:
+ linear-gradient(90deg,rgba(6,20,13,.92) 0%,rgba(6,20,13,.72) 34%,rgba(6,20,13,.18) 64%,rgba(6,20,13,0) 80%),
+ linear-gradient(0deg,rgba(6,20,13,.95) 0%,rgba(6,20,13,.25) 30%,rgba(6,20,13,0) 55%),
+ linear-gradient(180deg,rgba(6,20,13,.55) 0%,rgba(6,20,13,0) 18%)}
+.hero:after{content:'';position:absolute;inset:0;z-index:-1;box-shadow:inset 0 0 160px 40px rgba(3,10,6,.65);pointer-events:none}
+.hero-inner{width:min(1180px,100%);margin:0 auto;padding:110px 7vw 120px}
+.col{max-width:560px}
+.emblem{width:64px;height:64px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
+.logo{margin:14px 0 6px;font:400 clamp(58px,9vw,112px)/1 Georgia,"Gelasio",serif;letter-spacing:-.03em;color:var(--gold);text-shadow:0 3px 0 #5f3d14,0 0 34px rgba(199,167,70,.28)}
+.tagline{margin:0 0 20px;font-size:clamp(22px,2.6vw,30px);font-weight:500;color:#f3e7c7;letter-spacing:.02em}
+.pitch{margin:0 0 30px;max-width:470px;font-size:clamp(16px,1.35vw,18px);color:#dcd8c7}
+.badge{display:inline-flex;align-items:center;gap:14px;margin:0 0 10px;font:600 13px/1 Cinzel,Georgia,serif;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+.badge:before,.badge:after{content:'';width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold-deep))}.badge:after{transform:scaleX(-1)}
+.subline{margin:0 0 28px;color:var(--mute);font-size:15px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{--b:var(--gold-deep);display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border:1px solid var(--b);border-radius:2px;background:rgba(8,27,18,.55);color:var(--ink);font:600 14px/1 Inter,system-ui,sans-serif;letter-spacing:.04em;text-decoration:none;cursor:pointer;backdrop-filter:blur(3px);transition:transform .25s var(--ease),background .25s,border-color .25s,box-shadow .25s,color .25s}
+.btn svg{width:18px;height:18px;flex:none}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 8px 24px rgba(0,0,0,.35),0 0 0 1px rgba(235,199,109,.25),0 0 22px rgba(235,199,109,.18);outline:none}
+.btn.primary{background:linear-gradient(180deg,#f0cf7c,#c9a14f);border-color:#f3d995;color:#2a1c08;box-shadow:inset 0 1px rgba(255,255,255,.4),0 6px 20px rgba(0,0,0,.35)}
+.btn.primary:hover{background:linear-gradient(180deg,#f6da90,#d3ab58)}
+[hidden]{display:none!important}
+.notify{margin-top:16px;max-width:470px}
+.notify form{display:flex;gap:8px;padding:6px;border:1px solid var(--line);background:rgba(6,20,13,.72);backdrop-filter:blur(4px)}
+.notify input[type=email]{flex:1;min-width:0;padding:11px 12px;border:0;background:transparent;color:var(--ink);font:400 15px Inter,system-ui,sans-serif;outline:none}
+.notify input::placeholder{color:#8f9a88}
+.notify .msg{margin:8px 2px 0;font-size:14px;color:var(--mute);min-height:1.4em}.notify .msg.ok{color:#cfe6a8}.notify .msg.err{color:#f0a58a}
+.hp{position:absolute;left:-5000px}
+.scroll{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:26px;height:42px;border:1px solid var(--line);border-radius:14px;opacity:.75}
+.scroll:after{content:'';position:absolute;left:50%;top:8px;width:3px;height:8px;margin-left:-1.5px;border-radius:2px;background:var(--gold);animation:wheel 2.2s var(--ease) infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+/* entrance */
+.rise{opacity:0;transform:translateY(16px);animation:rise 1s var(--ease) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.45s}.d4{animation-delay:.6s}.d5{animation-delay:.75s}.d6{animation-delay:.9s}
+/* ---------- sections ---------- */
+section{position:relative;padding:110px 7vw}
+.wrap{width:min(1180px,100%);margin:0 auto}
+.kicker{display:flex;align-items:center;gap:14px;margin:0 0 14px;font:600 12px/1 Cinzel,Georgia,serif;letter-spacing:.34em;text-transform:uppercase;color:var(--gold-deep)}
+.kicker:after{content:'';flex:0 0 60px;height:1px;background:linear-gradient(90deg,var(--gold-deep),transparent)}
+h2{margin:0 0 14px;font:500 clamp(30px,4vw,46px)/1.15 Cinzel,Georgia,serif;color:var(--gold);letter-spacing:.01em}
+.lede{margin:0 0 48px;max-width:620px;color:var(--mute)}
+.glimpse{background:radial-gradient(ellipse at 50% 0%,#12301f 0%,var(--forest) 60%)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(130px,13vw,190px);gap:12px}
+.tile{position:relative;overflow:hidden;border:1px solid rgba(217,180,97,.22);background:#0b2016;cursor:zoom-in;padding:0;margin:0;transition:border-color .3s,transform .35s var(--ease),box-shadow .35s}
+.tile img,.tile video{width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated;transition:transform 1.2s var(--ease),filter .4s}
+.tile:hover,.tile:focus-visible{border-color:var(--gold);box-shadow:0 14px 34px rgba(0,0,0,.45);outline:none}
+.tile:hover img,.tile:hover video{transform:scale(1.04);filter:brightness(1.06)}
+.tile figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 11px;font-size:13px;color:#eee3c6;background:linear-gradient(0deg,rgba(4,12,8,.88),transparent);opacity:0;transform:translateY(6px);transition:.35s var(--ease)}
+.tile:hover figcaption,.tile:focus-visible figcaption{opacity:1;transform:none}
+.tile.big{grid-column:span 2;grid-row:span 2}.tile.wide{grid-column:span 2}.tile.full{grid-column:1/-1}
+.tile .play{position:absolute;top:12px;left:12px;padding:5px 9px;font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#2a1c08;background:var(--gold)}
+/* features */
+.features{background:linear-gradient(180deg,var(--forest),#0a2116 50%,var(--forest))}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{position:relative;padding:30px 24px 26px;border:1px solid rgba(217,180,97,.2);background:linear-gradient(180deg,rgba(18,44,29,.75),rgba(8,24,16,.75));transition:transform .35s var(--ease),border-color .35s,box-shadow .35s}
+.card:before{content:'';position:absolute;inset:6px;border:1px solid rgba(217,180,97,.08);pointer-events:none}
+.card:hover{transform:translateY(-4px);border-color:rgba(235,199,109,.55);box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.card svg{width:42px;height:42px;color:var(--gold);margin-bottom:18px}
+.card h3{margin:0 0 8px;font:600 18px/1.3 Cinzel,Georgia,serif;color:#f1dfae}
+.card p{margin:0 0 18px;color:var(--mute);font-size:15px}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.04em;color:#cfe6a8}
+.status:before{content:'';width:8px;height:8px;border-radius:50%;background:#8fc25c;box-shadow:0 0 0 3px rgba(143,194,92,.18)}
+.status.partial{color:#e8d08a}.status.partial:before{background:linear-gradient(90deg,#8fc25c 50%,#6d6a55 50%)}
+.status.planned{color:#a9b0c4}.status.planned:before{background:transparent;border:1.5px solid #a9b0c4;box-shadow:none}
+.legend{margin-top:22px;font-size:13px;color:#8f9a88}
+/* footer */
+footer{padding:56px 7vw 46px;border-top:1px solid rgba(217,180,97,.18);background:#06140d;text-align:center}
+footer .brand{display:inline-flex;align-items:center;gap:12px;font:400 28px Georgia,"Gelasio",serif;color:var(--gold)}
+footer .brand svg{width:34px;height:34px}
+.socials{display:flex;justify-content:center;gap:12px;margin:22px 0}
+.socials a{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);color:var(--ink);transition:.25s var(--ease)}
+.socials a:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+.socials svg{width:18px;height:18px}
+.disclaimer{max-width:560px;margin:0 auto 8px;font-size:13px;color:#8f9a88}.copy{font-size:12px;color:#5f6b5a}
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}.reveal.in{opacity:1;transform:none}
+/* lightbox */
+dialog.lb{max-width:none;max-height:none;width:100%;height:100%;margin:0;padding:0;border:0;background:rgba(3,10,6,.94);color:var(--ink)}
+dialog.lb::backdrop{background:rgba(3,10,6,.7)}
+.lb-stage{position:absolute;inset:56px 70px 76px;display:grid;place-items:center}
+.lb-stage img,.lb-stage video{max-width:100%;max-height:100%;image-rendering:pixelated;border:1px solid rgba(217,180,97,.3);box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.lb-cap{position:absolute;left:0;right:0;bottom:26px;text-align:center;font-size:15px;color:#e2d6b6}
+.lb button{position:absolute;display:grid;place-items:center;width:48px;height:48px;border:1px solid var(--line);background:rgba(8,27,18,.7);color:var(--ink);cursor:pointer;transition:.2s}
+.lb button:hover,.lb button:focus-visible{border-color:var(--gold);color:var(--gold);outline:none}
+.lb .x{top:14px;right:14px}.lb .prev{left:14px;top:50%;transform:translateY(-50%)}.lb .next{right:14px;top:50%;transform:translateY(-50%)}
+.lb svg{width:20px;height:20px}
+@media (max-width:980px){.cards{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:clamp(130px,26vw,220px)}}
+@media (max-width:640px){
+ .hero{align-items:flex-end}.hero-inner{padding:90px 22px 86px}
+ .hero:before{background:linear-gradient(0deg,rgba(6,20,13,.97) 0%,rgba(6,20,13,.82) 45%,rgba(6,20,13,.25) 75%,rgba(6,20,13,.35) 100%)}
+ .badge{letter-spacing:.2em;font-size:12px;gap:10px}.badge:before,.badge:after{width:20px}
+ .emblem{width:52px;height:52px}.actions .btn{flex:1 1 auto;justify-content:center}
+ section{padding:80px 20px}.cards{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr;gap:8px}.tile.big{grid-column:span 2;grid-row:span 1}
+ .lb-stage{inset:60px 8px 90px}.lb .prev,.lb .next{top:auto;bottom:18px;transform:none}.lb-cap{bottom:76px;padding:0 16px}
+ .scroll{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rise,.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#glimpse">Skip to screenshots</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="emblem" viewBox="0 0 100 100"><path d="M50 2 98 50 50 98 2 50Z" fill="#0c2118" stroke="#b78b3c" stroke-width="2"/><path d="M50 78V34m0 20L30 40m20 10 19-14m-19 7L38 28m12 12 8-18m-8 39L24 53m26 8 28-10M35 79h30" fill="none" stroke="#d9b461" stroke-width="3"/><g fill="#bfa858"><circle cx="29" cy="35" r="7"/><circle cx="39" cy="24" r="7"/><circle cx="58" cy="20" r="7"/><circle cx="71" cy="33" r="8"/><circle cx="22" cy="49" r="7"/><circle cx="79" cy="47" r="7"/></g></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M17.8 2.5h3.3l-7.2 8.2 8.5 10.8h-6.6l-5.2-6.7-5.9 6.7H1.4l7.7-8.8L1 2.5h6.8l4.7 6.1 5.3-6.1Zm-1.2 17.1h1.8L6.7 4.3H4.8l11.8 15.3Z"/></symbol>
+ <symbol id="i-discord" viewBox="0 0 24 24"><path fill="currentColor" d="M19.6 5.3A16.6 16.6 0 0 0 15.5 4l-.5 1a15.4 15.4 0 0 0-6 0L8.5 4a16.6 16.6 0 0 0-4.1 1.3C1.8 9.2 1.1 13 1.4 16.7a16.7 16.7 0 0 0 5 2.5l1.1-1.7a10.8 10.8 0 0 1-1.7-.8l.4-.3a11.9 11.9 0 0 0 11.6 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.7a16.6 16.6 0 0 0 5-2.5c.4-4.3-.7-8-3-11.4ZM8.7 14.4c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></symbol>
+ <symbol id="i-bell" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16Zm4 4a2 2 0 0 0 4 0"/></symbol>
+ <symbol id="compass" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="13" opacity=".45"/><path d="M24 4v5M24 39v5M4 24h5M39 24h5"/><path d="m30 18-3.5 8.5L18 30l3.5-8.5Z" fill="currentColor" fill-opacity=".25"/></g></symbol>
+ <symbol id="portal" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M12 44V20a12 12 0 0 1 24 0v24"/><path d="M8 44h32M17 44V22a7 7 0 0 1 14 0v22"/><path d="M24 26v.01M22 32h4M24 12v-6M33 9l3-3M15 9l-3-3" stroke-linecap="round"/></g><ellipse cx="24" cy="30" rx="5" ry="9" fill="currentColor" opacity=".18"/></symbol>
+ <symbol id="tools" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 38 30 18"/><path d="M27 9c4-2 9-1 12 2l-6 6-5-1-1-5"/><path d="M38 38 20 20"/><path d="M14 10l6 6-4 4-6-6c-1-3 1-5 4-4Z"/><path d="M6 42h10" opacity=".5"/></g></symbol>
+ <symbol id="hearth" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 22 24 7l18 15"/><path d="M10 19v23h28V19"/><path d="M31 11V6h5v9"/><path d="M19 42V31h10v11"/></g><path d="M24 23c2 2 3 3 3 5a3 3 0 0 1-6 0c0-2 1-3 3-5Z" fill="currentColor" opacity=".7"/></symbol>
+ <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+ <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+
+<header class="hero" id="top">
+ <div class="hero-media">
+  <picture><source media="(max-width:900px)" srcset="assets/hero-sm.webp" type="image/webp"><source srcset="assets/hero.webp" type="image/webp"><img src="assets/hero.jpg" alt="" fetchpriority="high"></picture>
+  <video id="heroVideo" muted loop playsinline preload="none" aria-hidden="true"></video>
+ </div>
+ <div class="hero-inner">
+  <div class="col">
+   <svg class="emblem rise" aria-hidden="true"><use href="#emblem"/></svg>
+   <h1 class="logo rise d1">RealmSide</h1>
+   <p class="tagline serif rise d2">A world beyond your own.</p>
+   <p class="pitch rise d3">An open-world fantasy adventure where you can explore, discover and make another world your own.</p>
+   <p class="badge rise d4" id="badge">Public alpha — coming soon</p>
+   <p class="subline rise d4" id="subline">Your adventure begins soon. Play directly in your browser.</p>
+   <div class="actions rise d5" id="actions">
+    <button class="btn primary" id="notifyBtn" type="button" hidden aria-expanded="false" aria-controls="notifyBox"><svg><use href="#i-bell"/></svg>Notify Me</button>
+    <a class="btn" id="discordBtn" hidden target="_blank" rel="noopener"><svg><use href="#i-discord"/></svg>Join Discord</a>
+    <a class="btn" id="xBtn" hidden target="_blank" rel="noopener"><svg><use href="#i-x"/></svg>Follow Development</a>
+   </div>
+   <div class="notify" id="notifyBox" hidden>
+    <form id="notifyForm" novalidate>
+     <label class="hp" aria-hidden="true">Leave empty <input name="website" tabindex="-1" autocomplete="off"></label>
+     <input type="email" name="email" required autocomplete="email" placeholder="you@example.com" aria-label="Email address for launch news">
+     <button class="btn primary" type="submit">Notify me</button>
+    </form>
+    <p class="msg" id="notifyMsg" role="status" aria-live="polite">One email when the public alpha opens. Nothing else.</p>
+   </div>
+  </div>
+ </div>
+ <a class="scroll" href="#glimpse" aria-label="Scroll to screenshots"></a>
+</header>
+
+<main>
+ <section class="glimpse" id="glimpse">
+  <div class="wrap">
+   <p class="kicker reveal">In-game</p>
+   <h2 class="reveal">A Glimpse Into RealmSide</h2>
+   <p class="lede reveal">Every image here comes straight from the game: hand-built villages, a castle on the hill, an ancient gate that hums when no one listens.</p>
+   <div class="grid" id="gallery"></div>
+  </div>
+ </section>
+
+ <section class="features" id="features">
+  <div class="wrap">
+   <p class="kicker reveal">What awaits</p>
+   <h2 class="reveal">Your Story, Your Pace</h2>
+   <p class="lede reveal">RealmSide is growing in the open. Here is what you can already do in the preview, and where it is heading.</p>
+   <div class="cards" id="cards"></div>
+   <p class="legend reveal">Status reflects the current development preview.</p>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="brand"><svg aria-hidden="true"><use href="#emblem"/></svg>RealmSide</div>
+ <div class="socials" id="socials"></div>
+ <p class="disclaimer" id="disclaimer">RealmSide is currently in early development. Features, visuals and gameplay are subject to change.</p>
+ <p class="copy">© <span id="year"></span> RealmSide</p>
+</footer>
+
+<dialog class="lb" id="lb" aria-label="Screenshot viewer">
+ <div class="lb-stage" id="lbStage"></div>
+ <p class="lb-cap" id="lbCap"></p>
+ <button class="x" id="lbClose" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+ <button class="prev" id="lbPrev" aria-label="Previous"><svg><use href="#i-left"/></svg></button>
+ <button class="next" id="lbNext" aria-label="Next"><svg><use href="#i-right"/></svg></button>
+</dialog>
+
+<script>
+(()=>{const C=window.REALMSIDE_SITE||{},$=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('year').textContent=new Date().getFullYear();
+if(C.announcement){if(C.announcement.badge)$('badge').textContent=C.announcement.badge;if(C.announcement.line)$('subline').textContent=C.announcement.line}
+if(C.disclaimer)$('disclaimer').textContent=C.disclaimer;
+const S=C.social||{};
+if(S.x){const b=$('xBtn');b.href=S.x;b.hidden=false;b.title='Follow '+(S.xHandle||'on X')}
+if(S.discord){const b=$('discordBtn');b.href=S.discord;b.hidden=false}
+const so=$('socials');if(S.x)so.insertAdjacentHTML('beforeend',`<a href="${esc(S.x)}" target="_blank" rel="noopener" aria-label="RealmSide on X"><svg><use href="#i-x"/></svg></a>`);if(S.discord)so.insertAdjacentHTML('beforeend',`<a href="${esc(S.discord)}" target="_blank" rel="noopener" aria-label="RealmSide Discord"><svg><use href="#i-discord"/></svg></a>`);if(!so.children.length)so.hidden=true;
+
+// Hero video: only after the page has painted, never on data-saver connections or small screens.
+const v=$('heroVideo'),cn=navigator.connection,slow=cn&&(cn.saveData||/2g/.test(cn.effectiveType||'')),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+addEventListener('load',()=>{if(slow||still||innerWidth<720)return;setTimeout(()=>{v.src='assets/hero.mp4';v.addEventListener('canplay',()=>{v.play().then(()=>v.classList.add('on')).catch(()=>{})},{once:true});v.load()},400)});
+
+// Notify Me: shown only when the sign-up table actually exists, so a sign-up is never faked.
+const N=C.notify||{},api=N.url&&N.key&&N.table?`${N.url}/rest/v1/${N.table}`:null,H={apikey:N.key,Authorization:'Bearer '+N.key,'Content-Type':'application/json'};
+if(api)fetch(api+'?select=email&limit=0',{headers:H}).then(r=>{if(r.status!==404&&r.status<500)$('notifyBtn').hidden=false}).catch(()=>{});
+$('notifyBtn').onclick=()=>{const box=$('notifyBox'),open=box.hidden;box.hidden=!open;$('notifyBtn').setAttribute('aria-expanded',String(open));if(open)box.querySelector('input[type=email]').focus()};
+let busy=false;$('notifyForm').onsubmit=async e=>{e.preventDefault();if(busy)return;const f=e.target,msg=$('notifyMsg'),email=f.email.value.trim();
+ if(f.website.value)return;if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)||email.length>254){msg.className='msg err';msg.textContent='Please enter a valid email address.';return}
+ busy=true;msg.className='msg';msg.textContent='Adding you to the list…';
+ try{const r=await fetch(api,{method:'POST',headers:{...H,Prefer:'return=minimal'},body:JSON.stringify({email:email.toLowerCase(),source:'coming-soon'})});
+  if(r.ok){msg.className='msg ok';msg.textContent='You’re on the list. We’ll write once — when the gates open.';f.reset()}
+  else if(r.status===409){msg.className='msg ok';msg.textContent='You’re already on the list — see you at launch.'}
+  else throw new Error(r.status)}
+ catch(err){msg.className='msg err';msg.textContent='That didn’t go through. Please try again in a moment.'}busy=false};
+
+// Gallery
+const G=C.gallery||[],grid=$('gallery');
+ // first item is large (2x2); widen the tiles of an incomplete last row so the four-column grid never leaves gaps
+ const rest=Math.max(0,G.length-5),k=rest%4,wideFrom=k?G.length-k:G.length;
+ G.forEach((g,i)=>{const big=i===0,wide=i>=wideFrom&&(k===2||(k===3&&i===wideFrom)),full=k===1&&i===wideFrom;const el=document.createElement('button');el.type='button';el.className='tile reveal'+(big?' big':'')+(wide?' wide':'')+(full?' full':'');el.setAttribute('aria-label','Open: '+g.caption);
+ el.innerHTML=(g.type==='video'?`<img src="${esc(g.poster)}" alt="" loading="lazy" decoding="async"><span class="play">▶ Footage</span>`:`<img src="${esc(g.thumb||g.src)}" alt="${esc(g.caption)}" loading="lazy" decoding="async">`)+`<figcaption>${esc(g.caption)}</figcaption>`;el.onclick=()=>openLB(i);grid.append(el)});
+const lb=$('lb'),stage=$('lbStage');let cur=0;
+function show(i){cur=(i+G.length)%G.length;const g=G[cur];stage.innerHTML=g.type==='video'?`<video src="${esc(g.src)}" poster="${esc(g.poster)}" autoplay muted loop playsinline controls></video>`:`<img src="${esc(g.src)}" alt="${esc(g.caption)}">`;$('lbCap').textContent=g.caption}
+function openLB(i){show(i);if(lb.showModal)lb.showModal();else lb.setAttribute('open','')}
+$('lbClose').onclick=()=>lb.close();$('lbPrev').onclick=()=>show(cur-1);$('lbNext').onclick=()=>show(cur+1);
+lb.addEventListener('close',()=>{stage.innerHTML=''});lb.addEventListener('click',e=>{if(e.target===lb||e.target===stage)lb.close()});
+addEventListener('keydown',e=>{if(!lb.open)return;if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+let tx=null;lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1));tx=null});
+
+// Features
+const cards=$('cards');(C.features||[]).forEach(f=>{cards.insertAdjacentHTML('beforeend',`<article class="card reveal"><svg aria-hidden="true"><use href="#${esc(f.icon)}"/></svg><h3>${esc(f.title)}</h3><p>${esc(f.text)}</p><span class="status ${esc(f.status)}">${esc(f.note)}</span></article>`)});
+
+// Reveal on scroll
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io?io.observe(el):el.classList.add('in')});
+})();
+</script>
+</body>
+</html>
