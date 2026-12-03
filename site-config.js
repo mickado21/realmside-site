@@ -30,6 +30,7 @@ window.REALMSIDE_SITE = {
 
   // Gameplay footage and screenshots, in order. Captured in-game.
   gallery: [
+    { type: 'video', src: 'assets/gallery/realmside-gameplay.mp4', poster: 'assets/gallery/realmside-gameplay-poster.jpg', caption: 'Explore RealmSide — in-game footage' },
     { src: 'assets/gallery/square.webp',     thumb: 'assets/gallery/square-thumb.webp',     caption: 'The fountain square in Briarwick' },
     { src: 'assets/gallery/forest.webp',     thumb: 'assets/gallery/forest-thumb.webp',     caption: 'Deer and foxes in the pine woods' },
     { src: 'assets/gallery/castlewall.webp', thumb: 'assets/gallery/castlewall-thumb.webp', caption: 'The river falls beneath the castle walls' },
