@@ -24,8 +24,9 @@
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" as="image" href="assets/logo-sm.webp">
-<link rel="preload" as="image" href="assets/hero-sm.webp" media="(max-width: 900px)">
-<link rel="preload" as="image" href="assets/hero.webp" media="(min-width: 901px)">
+<link rel="preload" as="image" href="assets/hero-portrait.webp?v=3" media="(max-aspect-ratio: 4/5)">
+<link rel="preload" as="image" href="assets/hero-sm.webp?v=3" media="(max-width: 900px) and (min-aspect-ratio: 4/5)">
+<link rel="preload" as="image" href="assets/hero.webp?v=3" media="(min-width: 901px) and (min-aspect-ratio: 4/5)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
@@ -164,7 +165,7 @@ dialog.lb::backdrop{background:rgba(3,10,6,.7)}
 
 <header class="hero" id="top">
  <div class="hero-media">
-  <picture><source media="(max-width:900px)" srcset="assets/hero-sm.webp" type="image/webp"><source srcset="assets/hero.webp" type="image/webp"><img src="assets/hero.jpg" alt="" fetchpriority="high"></picture>
+  <picture><source media="(max-aspect-ratio:4/5)" srcset="assets/hero-portrait.webp?v=3" type="image/webp"><source media="(max-width:900px)" srcset="assets/hero-sm.webp?v=3" type="image/webp"><source srcset="assets/hero.webp?v=3" type="image/webp"><img src="assets/hero.jpg?v=3" alt="" fetchpriority="high"></picture>
   <canvas id="heroCamera" aria-hidden="true"></canvas>
  </div>
  <div class="hero-inner">
