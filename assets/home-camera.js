@@ -11,30 +11,32 @@
   await load('assets/three.min.js');
   renderer=new THREE.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:'low-power'});
   renderer.setPixelRatio(1);
-  await load('assets/world-scenery.js?v=sunset-menu-2');
+  await load('assets/world-scenery.js?v=valley-3');
   const scene=new THREE.Scene(),builder=buildRealmsideScenery(THREE,scene);
   let step=builder.next();while(!step.done){await new Promise(resolve=>setTimeout(resolve,0));step=builder.next()}
   const world=step.value;
   const camera=new THREE.PerspectiveCamera(43,1,.1,1600);
   // Original in-game menu viewpoint: village in front, castle against the sunset.
   const target=new THREE.Vector3(119,14,-55),base=new THREE.Vector3(90,15,105);
-  // Scenery presentation only: rolling distant hills, without moving playable buildings.
-  for(const mesh of world.backdrop)mesh.scale.y*=.2;
-  const sunDirection=new THREE.Vector3(-.9,.06,.38).normalize();
-  world.sun.target.position.set(136,12,-60);world.sun.position.copy(world.sun.target.position).addScaledVector(sunDirection,80);
-  world.sun.color.set('#ffb46a');world.sun.intensity=.81;
-  world.hemi.color.set('#dec69e');world.hemi.groundColor.set('#5d5d37');world.hemi.intensity=.63;
-  world.skyU.uTop.value.set('#395eaa');world.skyU.uHor.value.set('#f8b474');
-  world.skyU.uCL.value.set('#ffe0a0');world.skyU.uCD.value.set('#a06a70');
-  world.skyU.uSun.value.copy(sunDirection);world.skyU.uCover.value=0;
-  scene.fog.color.set('#efba90');scene.fog.near=120;scene.fog.far=980;
+  // Distant scenery for this one viewpoint: the game's own valley rim at its true height, with the
+  // homepage mountain ranges (world.home) in place of the game's full alpine ring, which would wall in the view.
+  const [farMassif,midMassif]=world.backdrop;farMassif.visible=midMassif.visible=false;
+  // Sunset low on the right of the logo; the key light grazes in from that side so roofs, trees and ridges catch it.
+  const sunDirection=new THREE.Vector3(.5,.1,-.86).normalize(),lightDirection=new THREE.Vector3(.86,.42,.1).normalize();
+  world.sun.target.position.set(120,6,-20);world.sun.position.copy(world.sun.target.position).addScaledVector(lightDirection,120);
+  world.sun.color.set('#ffb26a');world.sun.intensity=.92;
+  world.hemi.color.set('#e6c6a8');world.hemi.groundColor.set('#4a5634');world.hemi.intensity=.7;
+  world.skyU.uSun.value.copy(sunDirection);
+  scene.fog.color.set('#d9a08c');scene.fog.near=160;scene.fog.far=1100;
   world.environment.haze.value.copy(scene.fog.color).lerp(new THREE.Color('#86b4dc'),.45);
   world.environment.hazeFol.value.copy(world.environment.haze.value).lerp(new THREE.Color('#2f5a46'),.62);
   if(world.castleLook)for(const [material] of world.castleLook)material.color.set('#ab7e5d');
   world.skyU.uDrift.value=0;
   world.U.fps.value=30;
   const pipeline=buildRealmsideMenuPipeline(THREE,renderer,scene,camera,world);
-  const resize=()=>{const r=hero.getBoundingClientRect();pipeline.resize(Math.ceil(r.width),Math.ceil(r.height))};
+  if(/[?&]scenedebug/.test(location.search))window.__home={THREE,scene,world,camera,base,target,pipeline,renderer};
+  // Portrait screens get a wider lens so the valley, river and village still frame the content.
+  const resize=()=>{const r=hero.getBoundingClientRect(),a=r.width/Math.max(1,r.height);camera.fov=a<.8?58:a<1.2?50:43;pipeline.resize(Math.ceil(r.width),Math.ceil(r.height))};
   resize();const ro=new ResizeObserver(resize);ro.observe(hero);
   let elapsed=0,last=0,lastDraw=0,drawn=false;
   function draw(t){
@@ -43,7 +45,7 @@
    lastDraw=t;const dt=Math.min((t-last)/1000,.1);last=t;
    if(!motion.matches)elapsed+=dt;
    camera.position.copy(base);camera.position.x+=motion.matches?0:Math.sin(elapsed*.025)*.6;
-   camera.lookAt(target);world.U.time.value=elapsed;world.skyU.uDrift.value=1.4+elapsed*.001;
+   camera.lookAt(target);world.U.time.value=elapsed;world.skyU.uDrift.value=1.4+elapsed*.004;world.home.update(elapsed);
    pipeline.render();
    if(!drawn){drawn=true;canvas.classList.add('on')}
    if(!motion.matches)frame=requestAnimationFrame(draw);
