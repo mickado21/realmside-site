@@ -31,12 +31,7 @@ window.REALMSIDE_SITE = {
   // Gameplay footage and screenshots, in order. Captured in-game.
   gallery: [
     { type: 'video', src: 'assets/gallery/gameplay-hq/index.m3u8', poster: 'assets/gallery/realmside-gameplay-hq-poster.jpg', caption: 'Explore Realmside — original 1440p · 60 fps footage' },
-    { src: 'assets/gallery/square.webp',     thumb: 'assets/gallery/square-thumb.webp',     caption: 'The fountain square in Briarwick' },
-    { src: 'assets/gallery/forest.webp',     thumb: 'assets/gallery/forest-thumb.webp',     caption: 'Deer and foxes in the pine woods' },
-    { src: 'assets/gallery/castlewall.webp', thumb: 'assets/gallery/castlewall-thumb.webp', caption: 'The river falls beneath the castle walls' },
-    { src: 'assets/gallery/mine.webp',       thumb: 'assets/gallery/mine-thumb.webp',       caption: 'Deep in the lantern-lit mine' },
-    { src: 'assets/gallery/portal.webp',     thumb: 'assets/gallery/portal-thumb.webp',     caption: 'The First Gate, an ancient portal on the valley hills' },
-    { src: 'assets/gallery/road.webp',       thumb: 'assets/gallery/road-thumb.webp',       caption: 'The road into Briarwick' }
+    { src: 'assets/gallery/portal.webp',     thumb: 'assets/gallery/portal-thumb.webp',     caption: 'The First Gate, an ancient portal on the valley hills' }
   ],
 
   // status: 'available' (in the current preview), 'partial' or 'planned'
