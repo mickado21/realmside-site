@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
-<script src="site-config.js?v=hero-copy-2"></script>
+<script src="site-config.js?v=dec4-gallery-1"></script>
 <script>if(window.REALMSIDE_SITE&&REALMSIDE_SITE.mode==='live')location.replace('play/');</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Realmside","url":"https://realmside.online/","description":"An open-world fantasy adventure where you can explore, discover and make another world your own.","genre":["Adventure","Fantasy","Open world"],"gamePlatform":"Web browser","image":"https://realmside.online/assets/og.jpg","author":{"@type":"Person","name":"Mickado","sameAs":"https://x.com/MickadoOfficial"}}</script>
 <style>
@@ -90,7 +90,7 @@ h2{margin:0 0 14px;font:500 clamp(30px,4vw,46px)/1.15 Cinzel,Georgia,serif;color
 .grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(130px,13vw,190px);gap:12px}
 .tile{position:relative;overflow:hidden;border:1px solid rgba(217,180,97,.22);background:#0b2016;cursor:zoom-in;padding:0;margin:0;transition:border-color .3s,transform .35s var(--ease),box-shadow .35s}
 .tile img,.tile video{width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated;transition:transform 1.2s var(--ease),filter .4s}
-.tile:hover,.tile:focus-visible{border-color:var(--gold);box-shadow:0 14px 34px rgba(0,0,0,.45);outline:none}
+.tile video{pointer-events:none;image-rendering:auto}.tile:hover,.tile:focus-visible{border-color:var(--gold);box-shadow:0 14px 34px rgba(0,0,0,.45);outline:none}
 .tile:hover img,.tile:hover video{transform:scale(1.04);filter:brightness(1.06)}
 .tile figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 11px;font-size:13px;color:#eee3c6;background:linear-gradient(0deg,rgba(4,12,8,.88),transparent);opacity:0;transform:translateY(6px);transition:.35s var(--ease)}
 .tile:hover figcaption,.tile:focus-visible figcaption{opacity:1;transform:none}
@@ -199,7 +199,7 @@ dialog.lb::backdrop{background:rgba(3,10,6,.7)}
   <div class="wrap">
    <p class="kicker reveal">In-game</p>
    <h2 class="reveal">A Glimpse Into Realmside</h2>
-   <p class="lede reveal">Quiet villages, winding woodland paths, and ancient places waiting to be discovered. Take a closer look at the world of Realmside through in-game screenshots and footage.</p>
+   <p class="lede reveal">Take a closer look at the world of Realmside through in-game screenshots and footage.</p>
    <div class="grid" id="gallery"></div>
   </div>
  </section>
@@ -258,12 +258,12 @@ const G=C.gallery||[],grid=$('gallery');
  let rest=Math.max(0,G.length-5),k=rest%4;const twoBig=k===1&&G.length>5;if(twoBig)k=0; /* a lone leftover tile becomes a second 2x2 feature instead of a stretched strip */
  const wideFrom=k?G.length-k:G.length;
  G.forEach((g,i)=>{const big=i===0||(twoBig&&i===1)||G.length===2,wide=i>=wideFrom&&(k===2||(k===3&&i===wideFrom)),full=k===1&&i===wideFrom;const el=document.createElement('button');el.type='button';el.className='tile reveal'+(big?' big':'')+(wide?' wide':'')+(full?' full':'');el.setAttribute('aria-label','Open: '+g.caption);
- el.innerHTML=(g.type==='video'?`<img src="${esc(g.poster)}" alt="" loading="lazy" decoding="async"><span class="play">▶ Footage</span>`:`<img src="${esc(g.thumb||g.src)}" alt="${esc(g.caption)}" loading="lazy" decoding="async">`)+`<figcaption>${esc(g.caption)}</figcaption>`;el.onclick=()=>openLB(i);grid.append(el)});
+ el.innerHTML=(g.type==='video'?`<video poster="${esc(g.poster)}" data-preview-src="${esc(g.preview)}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video><span class="play">▶ Footage</span>`:`<img src="${esc(g.thumb||g.src)}" alt="${esc(g.caption)}" loading="lazy" decoding="async">`)+`<figcaption>${esc(g.caption)}</figcaption>`;el.onclick=()=>openLB(i);grid.append(el)});
 const lb=$('lb'),stage=$('lbStage');let cur=0;
-function show(i){window.RealmsideShowcaseVideo.stop();cur=(i+G.length)%G.length;const g=G[cur];stage.innerHTML=g.type==='video'?`<video poster="${esc(g.poster)}" aria-label="${esc(g.caption)}" autoplay muted loop playsinline controls preload="metadata"></video>`:`<img src="${esc(g.src)}" alt="${esc(g.caption)}">`;$('lbCap').textContent=g.caption;if(g.type==='video')window.RealmsideShowcaseVideo.play(stage.querySelector('video'),g.src)}
+function show(i){window.RealmsideGalleryPreviews?.pause();window.RealmsideShowcaseVideo.stop();cur=(i+G.length)%G.length;const g=G[cur];stage.innerHTML=g.type==='video'?`<video poster="${esc(g.poster)}" aria-label="${esc(g.caption)}" autoplay loop playsinline controls preload="metadata"></video>`:`<img src="${esc(g.src)}" alt="${esc(g.caption)}">`;$('lbCap').textContent=g.caption;if(g.type==='video')window.RealmsideShowcaseVideo.play(stage.querySelector('video'),g.src)}
 function openLB(i){show(i);if(lb.showModal)lb.showModal();else lb.setAttribute('open','')}
 $('lbClose').onclick=()=>lb.close();$('lbPrev').onclick=()=>show(cur-1);$('lbNext').onclick=()=>show(cur+1);
-lb.addEventListener('close',()=>{window.RealmsideShowcaseVideo.stop();stage.innerHTML=''});lb.addEventListener('click',e=>{if(e.target===lb||e.target===stage)lb.close()});
+lb.addEventListener('close',()=>{window.RealmsideShowcaseVideo.stop();stage.innerHTML='';window.RealmsideGalleryPreviews?.resume()});lb.addEventListener('click',e=>{if(e.target===lb||e.target===stage)lb.close()});
 addEventListener('keydown',e=>{if(!lb.open||e.target.closest('video,input,textarea,select'))return;if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
 let tx=null;lb.addEventListener('touchstart',e=>{tx=e.target.closest('video')?null:e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1));tx=null});
 
@@ -276,6 +276,7 @@ document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(
 })();
 </script>
 <script src="assets/showcase-video.js?v=original-hq-1" defer></script>
+<script src="assets/gallery-previews.js?v=dec4-gallery-1" defer></script>
 <script src="assets/home-camera.js?v=menu-reference-2" defer></script>
 </body>
 </html>

@@ -30,8 +30,13 @@ window.REALMSIDE_SITE = {
 
   // Gameplay footage and screenshots, in order. Captured in-game.
   gallery: [
-    { type: 'video', src: 'assets/gallery/gameplay-hq/index.m3u8', poster: 'assets/gallery/realmside-gameplay-hq-poster.jpg', caption: 'Explore Realmside — original 1440p · 60 fps footage' },
-    { src: 'assets/gallery/portal.webp',     thumb: 'assets/gallery/portal-thumb.webp',     caption: 'The First Gate, an ancient portal on the valley hills' }
+    { type: 'video', src: 'assets/gallery/gameplay-hq/index.m3u8', preview: 'assets/gallery/gameplay-preview.mp4', poster: 'assets/gallery/realmside-gameplay-hq-poster.jpg', caption: 'Explore Realmside — original 1440p · 60 fps footage' },
+    { src: 'assets/gallery/portal.webp',     thumb: 'assets/gallery/portal-thumb.webp',     caption: 'The First Gate, an ancient portal on the valley hills' },
+    { src: 'assets/gallery/dec4-sunset.png', thumb: 'assets/gallery/dec4-sunset-thumb.jpg', caption: 'Sunset over the mountain-lined valley', width: 2048, height: 1008 },
+    { src: 'assets/gallery/dec4-rain.png', thumb: 'assets/gallery/dec4-rain-thumb.jpg', caption: 'Rain on the road near Briarwick', width: 2048, height: 1151 },
+    { src: 'assets/gallery/dec4-golden-stag.png', thumb: 'assets/gallery/dec4-golden-stag-thumb.jpg', caption: 'An evening inside the Golden Stag', width: 2048, height: 1149 },
+    { type: 'video', src: 'assets/gallery/dec4-woodland.mp4', preview: 'assets/gallery/dec4-woodland-preview.mp4', poster: 'assets/gallery/dec4-woodland-poster.jpg', caption: 'A rainy walk through the woodland' },
+    { type: 'video', src: 'assets/gallery/dec4-briarwick.mp4', preview: 'assets/gallery/dec4-briarwick-preview.mp4', poster: 'assets/gallery/dec4-briarwick-poster.jpg', caption: 'Exploring Briarwick in the rain' }
   ],
 
   // status: 'available' (in the current preview), 'partial' or 'planned'
