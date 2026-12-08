@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /play/
+Disallow: /test/
 
 Sitemap: https://realmside.online/sitemap.xml
