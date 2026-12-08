@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>RealmSide — Private Wiki</title>
+<style>html{color-scheme:dark}*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#10140f;color:#e9e4cf;font:16px/1.4 system-ui,sans-serif}
+form{width:min(92vw,360px);display:grid;gap:12px;padding:28px;border:1px solid #3b4a2c;border-radius:10px;background:#172013}h1{margin:0;font-size:22px;letter-spacing:.12em;color:#d8b75a}p{margin:0;color:#a9b394}
+input,button{font:inherit;padding:10px 12px;border-radius:6px;border:1px solid #4a5c35;background:#0d110b;color:inherit}button{background:#3c5a26;cursor:pointer}#status{min-height:1.4em;color:#d8b75a}</style></head>
+<body><form id="gate"><h1>REALMSIDE</h1><p>Private wiki</p><label>Access password<input id="password" type="password" autocomplete="current-password" required></label><button id="unlock">Open the wiki</button><div id="status" role="status"></div></form>
+<script>
+const fromHex=s=>Uint8Array.from(s.match(/../g),x=>parseInt(x,16));const form=document.getElementById('gate'),password=document.getElementById('password'),status=document.getElementById('status'),button=document.getElementById('unlock');
+form.addEventListener('submit',async e=>{e.preventDefault();if(button.disabled)return;button.disabled=true;status.textContent='Unlocking…';try{if(!crypto.subtle)throw new Error('HTTPS required');
+ const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(password.value),'PBKDF2',false,['deriveKey']);password.value='';
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:fromHex('efd4cc7f674102668f72831ba4ef91b5'),iterations:310000},material,{name:'AES-GCM',length:256},true,['decrypt']);await openWiki(key,true)
+}catch(err){status.textContent=err.name==='OperationError'?'Incorrect password.':'Wiki unavailable. Try refreshing.';button.disabled=false;password.focus()}});
+async function openWiki(key,remember){const chunks=await Promise.all(["w-87afc06e0d-0.dat","w-87afc06e0d-1.dat","w-87afc06e0d-2.dat","w-87afc06e0d-3.dat","w-87afc06e0d-4.dat"].map(n=>fetch(n,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('missing');return r.text()})));
+ const data=Uint8Array.from(atob(chunks.join('')),c=>c.charCodeAt(0));const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.subarray(0,12)},key,data.subarray(12));
+ const html=new TextDecoder('utf-8',{fatal:true}).decode(plain);
+ // the key stays in this tab only (shared with /play/), so screenshots can be opened and a refresh does not ask again
+ try{sessionStorage.setItem('rs_gate_k',Array.from(new Uint8Array(await crypto.subtle.exportKey('raw',key))).map(b=>b.toString(16).padStart(2,'0')).join(''))}catch(e){}
+ document.open();document.write(html);document.close()}
+{const k=sessionStorage.getItem('rs_gate_k');if(k){status.textContent='Opening…';crypto.subtle.importKey('raw',fromHex(k),'AES-GCM',true,['decrypt']).then(key=>openWiki(key,false)).catch(()=>{status.textContent=''})}}
+</script></body></html>
