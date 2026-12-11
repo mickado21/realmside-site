@@ -11,7 +11,7 @@
   await load('assets/three.min.js');
   renderer=new THREE.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:'low-power'});
   renderer.setPixelRatio(1);
-  await load('assets/world-scenery.js?v=valley-3');
+  await load('assets/world-scenery.js?v=dec11-trees');
   const scene=new THREE.Scene(),builder=buildRealmsideScenery(THREE,scene);
   let step=builder.next();while(!step.done){await new Promise(resolve=>setTimeout(resolve,0));step=builder.next()}
   const world=step.value;

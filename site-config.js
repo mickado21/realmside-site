@@ -30,6 +30,9 @@ window.REALMSIDE_SITE = {
 
   // Gameplay footage and screenshots, in order. Captured in-game.
   gallery: [
+    { src: 'assets/gallery/dec11-keep.png', thumb: 'assets/gallery/dec11-keep-thumb.jpg', caption: 'The gates of Dawnspire Keep at dawn', width: 1440, height: 810 },
+    { src: 'assets/gallery/dec11-horses.png', thumb: 'assets/gallery/dec11-horses-thumb.jpg', caption: 'Horses in the meadow below the valley hills', width: 1440, height: 810 },
+    { src: 'assets/gallery/dec11-woods.png', thumb: 'assets/gallery/dec11-woods-thumb.jpg', caption: 'Birch and broadleaf woods beyond the valley', width: 1440, height: 810 },
     { type: 'video', src: 'assets/gallery/gameplay-hq/index.m3u8', preview: 'assets/gallery/gameplay-preview.mp4', poster: 'assets/gallery/realmside-gameplay-hq-poster.jpg', caption: 'Explore Realmside — original 1440p · 60 fps footage' },
     { src: 'assets/gallery/portal.webp',     thumb: 'assets/gallery/portal-thumb.webp',     caption: 'The First Gate, an ancient portal on the valley hills' },
     { src: 'assets/gallery/dec4-sunset.png', thumb: 'assets/gallery/dec4-sunset-thumb.jpg', caption: 'Sunset over the mountain-lined valley', width: 2048, height: 1008 },
