@@ -1,19 +1,23 @@
-/* Live, scenery-only camera. No game boot, controls, account or save access. */
+/* Live, scenery-only camera. No game boot, controls, account or save access.
+   Used by the home page and the /play/ gate: assets load from this script's own folder, and a page that is about to be
+   replaced (the gate opening the game) calls window.__rsHeroStop() to end the loop and free the WebGL context. */
 (async function(){
  const canvas=document.getElementById('heroCamera'),hero=document.getElementById('top');
  if(!canvas||!hero||navigator.connection?.saveData)return;
+ const base=(document.currentScript&&document.currentScript.src||location.href).replace(/[^/]*([?#].*)?$/,'');
  let renderer,frame=0,visible=true,disposed=false;
+ window.__rsHeroStop=()=>{disposed=true;cancelAnimationFrame(frame);frame=0;try{if(renderer){renderer.dispose();renderer.forceContextLoss()}}catch(e){}};
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
  const load=src=>new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src;s.onload=resolve;s.onerror=reject;document.head.append(s)});
  try{
   // Let the page content paint before building the valley.
   await new Promise(resolve=>setTimeout(resolve,250));
-  await load('assets/three.min.js');
+  await load(base+'three.min.js');if(disposed)return;
   renderer=new THREE.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:'low-power'});
   renderer.setPixelRatio(1);
-  await load('assets/world-scenery.js?v=dec11-trees');
+  await load(base+'world-scenery.js?v=dec11-trees');if(disposed)return;
   const scene=new THREE.Scene(),builder=buildRealmsideScenery(THREE,scene);
-  let step=builder.next();while(!step.done){await new Promise(resolve=>setTimeout(resolve,0));step=builder.next()}
+  let step=builder.next();while(!step.done){await new Promise(resolve=>setTimeout(resolve,0));if(disposed)return;step=builder.next()}
   const world=step.value;
   const camera=new THREE.PerspectiveCamera(43,1,.1,1600);
   // Original in-game menu viewpoint: village in front, castle against the sunset.
